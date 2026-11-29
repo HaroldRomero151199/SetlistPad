@@ -19,6 +19,9 @@ abstract final class ApiConfig {
   static const String youtubeiBrowseUrl =
       'https://www.youtube.com/youtubei/v1/browse';
 
-  // Translation API Configuration (open translation provider)
-  static const String translationBaseUrl = 'https://api.mymemory.translated.net/get';
+  // Translation API Configuration (Google Translate primary + MyMemory fallback)
+  static const String googleTranslateBaseUrl =
+      'https://translate.googleapis.com/translate_a/single';
+  static const String translationBaseUrl =
+      'https://api.mymemory.translated.net/get';
 }
