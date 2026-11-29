@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'core/config/config.dart';
 import 'core/navigation/main_navigation_screen.dart';
+import 'core/services/services.dart';
 import 'core/theme/app_theme.dart';
 import 'features/playlists/playlists.dart';
 import 'features/songs/songs.dart';
@@ -18,7 +19,8 @@ void main() async {
 
   await Hive.openBox<Song>(HiveBoxes.songs);
   await Hive.openBox<Playlist>(HiveBoxes.playlists);
-  await Hive.openBox<String>(HiveBoxes.translationsCache);
+  final translationsBox = await Hive.openBox<String>(HiveBoxes.translationsCache);
+  await TranslationService.clearLegacyCache(translationsBox);
 
   runApp(const ProviderScope(child: SetlistPadApp()));
 }

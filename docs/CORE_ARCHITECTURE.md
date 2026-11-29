@@ -21,7 +21,7 @@ lib/core/
 │   │   ├── models/                         # DTOs: oEmbed and playlist track items/responses
 │   │   ├── youtube_client.dart
 │   │   └── youtube.dart
-│   ├── translation/                        # Translation API client (MyMemory API integration)
+│   ├── translation/                        # Translation API client (Google Translate GTX + MyMemory fallback)
 │   │   ├── models/                         # DTOs: TranslationRequest, TranslationResponse
 │   │   ├── translation_client.dart
 │   │   └── translation.dart
