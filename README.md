@@ -48,6 +48,7 @@ For comprehensive guidelines and architectural specifications, consult:
 - 📖 [Songs Feature Documentation](docs/FEATURE_SONGS.md)
 - 📖 [Core Architecture Documentation](docs/CORE_ARCHITECTURE.md)
 - 📖 [Lyrics Engine & Scraper Deep Dive](docs/LYRICS_ENGINE_AND_PLAYLIST_IMPORT.md)
+- 📖 [Build & Versioning Guide](docs/BUILD_AND_VERSIONING.md)
 
 ---
 

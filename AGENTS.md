@@ -16,6 +16,8 @@ For in-depth implementation details and file organization, refer to the dedicate
    - Modular HTTP clients (`lrclib`, `youtube`, `lyrics_ovh`), domain services, regex title sanitization, and Levenshtein/token fuzzy matching algorithms.
 4. 📂 **[Lyrics Engine & Playlist Import](docs/LYRICS_ENGINE_AND_PLAYLIST_IMPORT.md)**:
    - Technical specifications and algorithmic breakdown of the playlist scraper, track sanitizer, and lyrics search engine.
+5. 📂 **[Build & Versioning Guide](docs/BUILD_AND_VERSIONING.md)**:
+   - Semantic versioning standards, release checklist, code generation, and cross-platform build instructions.
 
 ---
 
