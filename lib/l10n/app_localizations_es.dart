@@ -12,16 +12,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'SetlistPad';
 
   @override
-  String get homeTitle => 'SetlistPad';
-
-  @override
-  String get coreInitialized => 'Núcleo de SetlistPad inicializado';
-
-  @override
-  String get hiveRiverpodReady =>
-      'Hive DB y Riverpod listos para Playlists y Canciones';
-
-  @override
   String get navPlaylists => 'Listas';
 
   @override
@@ -41,9 +31,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playlistNameRequired => 'Por favor ingrese un nombre';
-
-  @override
-  String get descriptionOptional => 'Descripción (opcional)';
 
   @override
   String get cancel => 'Cancelar';
@@ -171,9 +158,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Formato de URL de YouTube no válido.';
 
   @override
-  String get importPlaylist => 'Importar lista';
-
-  @override
   String get importFromYoutubePlaylist => 'Importar lista de YouTube';
 
   @override
@@ -182,6 +166,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youtubePlaylistUrl => 'URL de la lista de YouTube';
+
+  @override
+  String get optionalField => 'Opcional';
+
+  @override
+  String get nameFromYoutube => 'De YouTube';
+
+  @override
+  String get youtubeNameHint =>
+      'Con un enlace, la lista toma su nombre de YouTube. Puedes editarlo en la vista previa.';
+
+  @override
+  String get errorCreatingPlaylist =>
+      'No se pudo guardar la lista. Inténtalo de nuevo.';
 
   @override
   String get youtubePlaylistUrlHint =>
@@ -275,9 +273,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get syncPlaylistTooltip => 'Sincronizar lista';
 
   @override
-  String get syncingPlaylist => 'Sincronizando lista...';
-
-  @override
   String syncResultAddedAndRemoved(int added, int removed) {
     String _temp0 = intl.Intl.pluralLogic(
       added,
@@ -337,14 +332,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get targetLanguage => 'Idioma de Destino';
 
   @override
-  String get translateLyrics => 'Traducir';
-
-  @override
   String get translatingLyrics => 'Traduciendo letra...';
-
-  @override
-  String get translationError =>
-      'No se pudo completar la traducción. Mostrando texto original.';
 
   @override
   String get exportBilingualTxt => 'Exportar (.txt)';

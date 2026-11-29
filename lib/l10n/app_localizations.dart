@@ -104,24 +104,6 @@ abstract class AppLocalizations {
   /// **'SetlistPad'**
   String get appTitle;
 
-  /// Title displayed on the home screen app bar
-  ///
-  /// In en, this message translates to:
-  /// **'SetlistPad'**
-  String get homeTitle;
-
-  /// Status text indicating core initialization
-  ///
-  /// In en, this message translates to:
-  /// **'SetlistPad Core Initialized'**
-  String get coreInitialized;
-
-  /// Subtitle indicating database and state management status
-  ///
-  /// In en, this message translates to:
-  /// **'Hive DB & Riverpod ready for Playlists and Songs'**
-  String get hiveRiverpodReady;
-
   /// Label for the Playlists bottom navigation destination
   ///
   /// In en, this message translates to:
@@ -163,12 +145,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a name'**
   String get playlistNameRequired;
-
-  /// Label for optional playlist description
-  ///
-  /// In en, this message translates to:
-  /// **'Description (optional)'**
-  String get descriptionOptional;
 
   /// Generic cancel button text
   ///
@@ -374,12 +350,6 @@ abstract class AppLocalizations {
   /// **'Invalid YouTube video URL format.'**
   String get errorInvalidYoutubeUrlFormat;
 
-  /// Button label for importing a playlist
-  ///
-  /// In en, this message translates to:
-  /// **'Import Playlist'**
-  String get importPlaylist;
-
   /// Title of the YouTube playlist import dialog
   ///
   /// In en, this message translates to:
@@ -397,6 +367,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'YouTube Playlist URL'**
   String get youtubePlaylistUrl;
+
+  /// No description provided for @optionalField.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optionalField;
+
+  /// No description provided for @nameFromYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'From YouTube'**
+  String get nameFromYoutube;
+
+  /// No description provided for @youtubeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With a link, the playlist takes its name from YouTube. You can edit it in the preview.'**
+  String get youtubeNameHint;
+
+  /// No description provided for @errorCreatingPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the playlist. Try again.'**
+  String get errorCreatingPlaylist;
 
   /// Hint text for YouTube playlist URL input
   ///
@@ -512,12 +506,6 @@ abstract class AppLocalizations {
   /// **'Sync playlist'**
   String get syncPlaylistTooltip;
 
-  /// Loading message when playlist synchronization is in progress
-  ///
-  /// In en, this message translates to:
-  /// **'Syncing playlist...'**
-  String get syncingPlaylist;
-
   /// Message showing songs added and removed after syncing
   ///
   /// In en, this message translates to:
@@ -572,23 +560,11 @@ abstract class AppLocalizations {
   /// **'Target Language'**
   String get targetLanguage;
 
-  /// Action label to trigger translation
-  ///
-  /// In en, this message translates to:
-  /// **'Translate'**
-  String get translateLyrics;
-
   /// Status text while translating lyrics
   ///
   /// In en, this message translates to:
   /// **'Translating lyrics...'**
   String get translatingLyrics;
-
-  /// Error notification when translation encounters issues
-  ///
-  /// In en, this message translates to:
-  /// **'Could not complete translation. Showing original text.'**
-  String get translationError;
 
   /// Tooltip and label for exporting bilingual lyrics to text file
   ///

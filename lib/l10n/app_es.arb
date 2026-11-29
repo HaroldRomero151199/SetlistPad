@@ -1,9 +1,6 @@
 {
   "@@locale": "es",
   "appTitle": "SetlistPad",
-  "homeTitle": "SetlistPad",
-  "coreInitialized": "Núcleo de SetlistPad inicializado",
-  "hiveRiverpodReady": "Hive DB y Riverpod listos para Playlists y Canciones",
   "navPlaylists": "Listas",
   "navSongLibrary": "Biblioteca",
   "playlistsTitle": "Listas de reproducción",
@@ -11,7 +8,6 @@
   "playlistName": "Nombre de la lista",
   "playlistNameHint": "ej. Concierto del sábado",
   "playlistNameRequired": "Por favor ingrese un nombre",
-  "descriptionOptional": "Descripción (opcional)",
   "cancel": "Cancelar",
   "create": "Crear",
   "noPlaylistsYet": "No hay listas todavía",
@@ -46,10 +42,13 @@
   "errorPrefix": "Error: {error}",
   "errorImportingSong": "No se pudo importar la canción. Verifica el enlace y tu conexión.",
   "errorInvalidYoutubeUrlFormat": "Formato de URL de YouTube no válido.",
-  "importPlaylist": "Importar lista",
   "importFromYoutubePlaylist": "Importar lista de YouTube",
   "importYoutubePlaylistDescription": "Pega un enlace de una lista de reproducción de YouTube para ver e importar sus temas.",
   "youtubePlaylistUrl": "URL de la lista de YouTube",
+  "optionalField": "Opcional",
+  "nameFromYoutube": "De YouTube",
+  "youtubeNameHint": "Con un enlace, la lista toma su nombre de YouTube. Puedes editarlo en la vista previa.",
+  "errorCreatingPlaylist": "No se pudo guardar la lista. Inténtalo de nuevo.",
   "youtubePlaylistUrlHint": "https://www.youtube.com/playlist?list=...",
   "fetchingPlaylist": "Obteniendo canciones de la lista...",
   "playlistPreviewTitle": "Vista previa de la lista",
@@ -77,10 +76,6 @@
   "syncPlaylistTooltip": "Sincronizar lista",
   "@syncPlaylistTooltip": {
     "description": "Tooltip for sync playlist action button in playlist detail"
-  },
-  "syncingPlaylist": "Sincronizando lista...",
-  "@syncingPlaylist": {
-    "description": "Loading message when playlist synchronization is in progress"
   },
   "syncResultAddedAndRemoved": "+{added} {added, plural, =1{añadida} other{añadidas}}, -{removed} {removed, plural, =1{removida} other{removidas}}",
   "@syncResultAddedAndRemoved": {
@@ -136,17 +131,9 @@
   "@targetLanguage": {
     "description": "Label for the target language selector"
   },
-  "translateLyrics": "Traducir",
-  "@translateLyrics": {
-    "description": "Action label to trigger translation"
-  },
   "translatingLyrics": "Traduciendo letra...",
   "@translatingLyrics": {
     "description": "Status text while translating lyrics"
-  },
-  "translationError": "No se pudo completar la traducción. Mostrando texto original.",
-  "@translationError": {
-    "description": "Error notification when translation encounters issues"
   },
   "exportBilingualTxt": "Exportar (.txt)",
   "@exportBilingualTxt": {
@@ -248,4 +235,3 @@
     }
   }
 }
-

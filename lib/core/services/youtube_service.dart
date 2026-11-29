@@ -27,12 +27,19 @@ class YouTubeService {
 
   /// Extracts YouTube Playlist ID from URL
   String? extractPlaylistId(String url) {
-    final regExp = RegExp(
-      r'[?&]list=([^#&?]+)',
-      caseSensitive: false,
-    );
-    final match = regExp.firstMatch(url.trim());
-    return match?.group(1);
+    final input = url.trim();
+    final uri = Uri.tryParse(input.contains('://') ? input : 'https://$input');
+    if (uri == null || !{'http', 'https'}.contains(uri.scheme)) return null;
+    final host = uri.host.toLowerCase();
+    if (host != 'youtube.com' && !host.endsWith('.youtube.com') && host != 'youtu.be') {
+      return null;
+    }
+    try {
+      final id = uri.queryParameters['list'];
+      return id != null && RegExp(r'^[\w-]+$').hasMatch(id) ? id : null;
+    } on FormatException {
+      return null;
+    }
   }
 
   /// Checks whether a URL is a YouTube playlist URL

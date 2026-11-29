@@ -4,15 +4,16 @@ import '../../l10n/app_localizations.dart';
 /// Centralized Theme and Color Palette for SetlistPad
 abstract final class AppTheme {
   // Brand / Seed Colors
-  static const Color primaryColor = Color(0xFF7C4DFF); // Deep Purple Accent / Vibrant Violet
-  static const Color secondaryColor = Color(0xFF03DAC6); // Teal Accent
-  static const Color backgroundColor = Color(0xFF121212); // Modern Dark Surface
-  static const Color surfaceColor = Color(0xFF1E1E2C); // Card / Elevated Surface
-  static const Color cardColor = Color(0xFF252538);
+  static const Color primaryColor = Color(0xFFBC9AFF);
+  static const Color secondaryColor = Color(0xFFCDB8FF);
+  static const Color backgroundColor = Color(0xFF100E14);
+  static const Color surfaceColor = Color(0xFF1B1822);
+  static const Color cardColor = Color(0xFF221E2A);
+  static const Color hairline = Color(0xFF41394E);
 
   // Status & Semantic Colors
-  static const Color textPrimary = Color(0xFFEDEDED);
-  static const Color textSecondary = Color(0xFFA0A0B2);
+  static const Color textPrimary = Color(0xFFF5F1FB);
+  static const Color textSecondary = Color(0xFFB9AECA);
   static const Color accentIcon = Color(0xFF9D65FF);
   static const Color errorColor = Color(0xFFCF6679);
   static const Color successColor = Color(0xFF4CAF50);
@@ -27,12 +28,35 @@ abstract final class AppTheme {
         primary: primaryColor,
         secondary: secondaryColor,
         surface: surfaceColor,
-        onPrimary: Colors.white,
+        onPrimary: Color(0xFF25143E),
+        primaryContainer: Color(0xFF41305C),
+        onPrimaryContainer: Color(0xFFEADBFF),
+        outline: Color(0xFF887B98),
+        outlineVariant: hairline,
         onSurface: textPrimary,
         onSurfaceVariant: textSecondary,
         error: errorColor,
         onError: Colors.black,
         inversePrimary: primaryColor,
+      ),
+      dividerColor: hairline,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: backgroundColor,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 70,
+        backgroundColor: surfaceColor,
+        indicatorColor: const Color(0xFF41305C),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? primaryColor
+                : textSecondary,
+            size: 22,
+          ),
+        ),
       ),
       snackBarTheme: const SnackBarThemeData(
         backgroundColor: cardColor,
@@ -45,13 +69,10 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: true,
       ),
-      cardTheme: const CardThemeData(
-        color: cardColor,
-        elevation: 2,
-      ),
+      cardTheme: const CardThemeData(color: cardColor, elevation: 2),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
+        foregroundColor: Color(0xFF25143E),
       ),
     );
   }

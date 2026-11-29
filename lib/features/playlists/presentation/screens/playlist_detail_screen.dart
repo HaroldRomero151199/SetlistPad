@@ -272,16 +272,6 @@ class PlaylistDetailScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (currentPlaylist.description.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Text(
-                currentPlaylist.description,
-                style: TextStyle(
-                    color: context.colorScheme.onSurfaceVariant, fontSize: 14),
-              ),
-            ),
-          ],
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
             child: Row(

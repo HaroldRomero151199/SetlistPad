@@ -4,18 +4,6 @@
   "@appTitle": {
     "description": "The title of the application"
   },
-  "homeTitle": "SetlistPad",
-  "@homeTitle": {
-    "description": "Title displayed on the home screen app bar"
-  },
-  "coreInitialized": "SetlistPad Core Initialized",
-  "@coreInitialized": {
-    "description": "Status text indicating core initialization"
-  },
-  "hiveRiverpodReady": "Hive DB & Riverpod ready for Playlists and Songs",
-  "@hiveRiverpodReady": {
-    "description": "Subtitle indicating database and state management status"
-  },
   "navPlaylists": "Playlists",
   "@navPlaylists": {
     "description": "Label for the Playlists bottom navigation destination"
@@ -43,10 +31,6 @@
   "playlistNameRequired": "Please enter a name",
   "@playlistNameRequired": {
     "description": "Validation error when playlist name is empty"
-  },
-  "descriptionOptional": "Description (optional)",
-  "@descriptionOptional": {
-    "description": "Label for optional playlist description"
   },
   "cancel": "Cancel",
   "@cancel": {
@@ -203,10 +187,6 @@
   "@errorInvalidYoutubeUrlFormat": {
     "description": "Error message displayed when YouTube URL format is invalid"
   },
-  "importPlaylist": "Import Playlist",
-  "@importPlaylist": {
-    "description": "Button label for importing a playlist"
-  },
   "importFromYoutubePlaylist": "Import YouTube Playlist",
   "@importFromYoutubePlaylist": {
     "description": "Title of the YouTube playlist import dialog"
@@ -216,6 +196,10 @@
     "description": "Description in the YouTube playlist import dialog"
   },
   "youtubePlaylistUrl": "YouTube Playlist URL",
+  "optionalField": "Optional",
+  "nameFromYoutube": "From YouTube",
+  "youtubeNameHint": "With a link, the playlist takes its name from YouTube. You can edit it in the preview.",
+  "errorCreatingPlaylist": "Couldn’t save the playlist. Try again.",
   "@youtubePlaylistUrl": {
     "description": "Label for YouTube playlist URL input"
   },
@@ -315,10 +299,6 @@
   "@syncPlaylistTooltip": {
     "description": "Tooltip for sync playlist action button in playlist detail"
   },
-  "syncingPlaylist": "Syncing playlist...",
-  "@syncingPlaylist": {
-    "description": "Loading message when playlist synchronization is in progress"
-  },
   "syncResultAddedAndRemoved": "+{added} {added, plural, =1{added} other{added}}, -{removed} {removed, plural, =1{removed} other{removed}}",
   "@syncResultAddedAndRemoved": {
     "description": "Message showing songs added and removed after syncing",
@@ -373,17 +353,9 @@
   "@targetLanguage": {
     "description": "Label for the target language selector"
   },
-  "translateLyrics": "Translate",
-  "@translateLyrics": {
-    "description": "Action label to trigger translation"
-  },
   "translatingLyrics": "Translating lyrics...",
   "@translatingLyrics": {
     "description": "Status text while translating lyrics"
-  },
-  "translationError": "Could not complete translation. Showing original text.",
-  "@translationError": {
-    "description": "Error notification when translation encounters issues"
   },
   "exportBilingualTxt": "Export (.txt)",
   "@exportBilingualTxt": {
@@ -485,4 +457,3 @@
     }
   }
 }
-

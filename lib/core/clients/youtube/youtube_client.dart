@@ -43,6 +43,7 @@ class YouTubeClient {
       throw const FormatException('Playlist ID cannot be empty');
     }
 
+    YouTubePlaylistResponse? untitledWebPlaylist;
     // 1. Try parsing ytInitialData from the web playlist page
     try {
       final webUri = Uri.parse(ApiConfig.youtubePlaylistBaseUrl).replace(
@@ -63,7 +64,8 @@ class YouTubeClient {
           playlistId,
         );
         if (parsed != null && parsed.tracks.isNotEmpty) {
-          return parsed;
+          if (parsed.title.isNotEmpty) return parsed;
+          untitledWebPlaylist = parsed;
         }
       }
     } catch (_) {
@@ -79,6 +81,16 @@ class YouTubeClient {
 
       if (feedResponse.statusCode == 200) {
         final parsed = _parseAtomFeed(feedResponse.body, playlistId);
+        if (untitledWebPlaylist != null && parsed.title.isNotEmpty) {
+          return YouTubePlaylistResponse(
+            playlistId: playlistId,
+            title: parsed.title,
+            author: untitledWebPlaylist.author ?? parsed.author,
+            tracks: untitledWebPlaylist.tracks,
+            isComplete: untitledWebPlaylist.isComplete,
+          );
+        }
+        if (untitledWebPlaylist != null) return untitledWebPlaylist;
         if (parsed.tracks.isNotEmpty) {
           return parsed;
         }
@@ -87,6 +99,7 @@ class YouTubeClient {
       // Fall through to error
     }
 
+    if (untitledWebPlaylist != null) return untitledWebPlaylist;
     throw Exception(
       'Failed to fetch tracks for YouTube playlist ID: $playlistId',
     );
@@ -109,8 +122,7 @@ class YouTubeClient {
     try {
       final data = jsonDecode(jsonStr) as Map<String, dynamic>;
 
-      // Extract playlist title
-      String title = 'YouTube Playlist';
+      final title = _playlistTitle(data, html);
       String? author;
 
       final header = data['header'] as Map<String, dynamic>?;
@@ -118,12 +130,6 @@ class YouTubeClient {
         final playlistHeader =
             header['playlistHeaderRenderer'] as Map<String, dynamic>?;
         if (playlistHeader != null) {
-          final titleObj = playlistHeader['title'];
-          if (titleObj is Map<String, dynamic>) {
-            title = titleObj['simpleText'] as String? ??
-                (titleObj['runs'] as List?)?.firstOrNull?['text'] as String? ??
-                title;
-          }
           final ownerObj = playlistHeader['ownerText'];
           if (ownerObj is Map<String, dynamic>) {
             author = (ownerObj['runs'] as List?)?.firstOrNull?['text'] as String?;
@@ -182,6 +188,26 @@ class YouTubeClient {
     } catch (_) {
       return null;
     }
+  }
+
+  String _playlistTitle(Map<String, dynamic> data, String html) {
+    final header = data['header'];
+    final legacyTitle = header?['playlistHeaderRenderer']?['title'];
+    final runs = legacyTitle?['runs'] as List?;
+    final documentTitle = RegExp(r'<title>([^<]*)</title>', caseSensitive: false)
+        .firstMatch(html)?.group(1)?.replaceFirst(RegExp(r'\s+- YouTube\s*$'), '');
+    final candidates = [
+      data['metadata']?['playlistMetadataRenderer']?['title'],
+      header?['pageHeaderRenderer']?['pageTitle'],
+      legacyTitle?['simpleText'],
+      runs?.map((run) => run['text'] ?? '').join(),
+      data['microformat']?['microformatDataRenderer']?['title'],
+      documentTitle == 'YouTube' ? null : documentTitle,
+    ];
+    for (final value in candidates.whereType<String>()) {
+      if (value.trim().isNotEmpty) return _unescapeHtml(value.trim());
+    }
+    return '';
   }
 
   Future<String?> _fetchContinuationPage({
@@ -321,8 +347,10 @@ class YouTubeClient {
   }
 
   YouTubePlaylistResponse _parseAtomFeed(String xml, String playlistId) {
-    final titleMatch = RegExp(r'<title>(.*?)</title>').firstMatch(xml);
-    final playlistTitle = _unescapeHtml(titleMatch?.group(1) ?? 'YouTube Playlist');
+    final firstEntry = xml.indexOf('<entry>');
+    final header = firstEntry == -1 ? xml : xml.substring(0, firstEntry);
+    final titleMatch = RegExp(r'<title>(.*?)</title>', dotAll: true).firstMatch(header);
+    final playlistTitle = _unescapeHtml(titleMatch?.group(1)?.trim() ?? '');
 
     final authorMatch =
         RegExp(r'<author>\s*<name>(.*?)</name>', dotAll: true).firstMatch(xml);

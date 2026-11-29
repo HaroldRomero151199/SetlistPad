@@ -24,10 +24,10 @@ lib/features/playlists/
 │   │   ├── playlists_notifier.dart         # Riverpod Notifier for reactive playlist state & sync
 │   │   └── playlist_syncing_notifier.dart  # Riverpod Notifier tracking active in-flight sync IDs
 │   ├── screens/
-│   │   ├── playlists_screen.dart           # Primary screen (playlist cards, creation FAB, import action)
+│   │   ├── playlists_screen.dart           # Collection, playlist covers and compact New Playlist action
 │   │   └── playlist_detail_screen.dart     # Detailed playlist view (song ordering, track removal, sync action)
 │   ├── views/                              # Step/state views composing multi-stage dialogs
-│   │   ├── import_playlist_url_view.dart      # Step 1: YouTube playlist URL input and validation
+│   │   ├── import_playlist_url_view.dart      # Manual name or optional YouTube playlist URL
 │   │   ├── import_playlist_preview_view.dart  # Step 2: Track preview, checkboxes, and playlist name editor
 │   │   └── import_playlist_progress_view.dart # Step 3: Real-time progress bar with "run in background" option
 │   ├── widgets/                            # Atomic widgets and orchestrator modals
@@ -43,11 +43,13 @@ lib/features/playlists/
 
 ## 2. Workflows & Responsibilities
 
-1. **YouTube Playlist Import**:
-   - `ImportPlaylistDialog` orchestrates the multi-step state machine without bloating the widget tree.
-   - If no playlist metadata is loaded, it presents `ImportPlaylistUrlView`.
-   - Once fetched, it renders `ImportPlaylistPreviewView` allowing track deselection and playlist renaming. Collision prevention is guaranteed by `PlaylistNameHelper`.
-   - Upon confirmation, it switches to `ImportPlaylistProgressView`. The dialog is safeguarded against accidental dismissals via `barrierDismissible: false` and `PopScope(canPop: !_isImporting)`. A dedicated button allows the user to dismiss the UI while letting the import finish in the background.
+1. **Creating a playlist**
+   - Tap **New Playlist** next to the collection heading. Enter a name and tap **Create** to save an empty local playlist.
+   - With a YouTube link, tap **Playlist Preview**. The form reads the source title, lets the user edit it and preselects the tracks. **Back** returns to the link before saving.
+   - Confirming the selection imports the songs and saves the source URL for future synchronization. Duplicate imported names receive a numeric suffix. The Song Library entry point also supports importing tracks directly into the library.
+   - The progress view supports running the import in the background.
+
+   [Mobile screens for the collection, creation and YouTube preview](mockups/playlists.png)
 
 2. **YouTube Playlist Synchronization & Diffing**:
    - Playlists preserving a valid `youtubePlaylistUrl` display a synchronization action button in the `AppBar` of `PlaylistDetailScreen` beside the delete action.

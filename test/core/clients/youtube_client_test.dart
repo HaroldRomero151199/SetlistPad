@@ -126,6 +126,23 @@ void main() {
       expect(response.tracks[1].title, 'U2 - With or Without You');
     });
 
+    test('recovers a missing web title from the feed and keeps the full web list', () async {
+      const web = '''<script>var ytInitialData = {"contents":[
+        {"playlistVideoRenderer":{"videoId":"one"}},
+        {"playlistVideoRenderer":{"videoId":"two"}}
+      ]};</script>''';
+      const feed = '<feed><title>Jazz &amp; Soul</title><entry>'
+          '<yt:videoId>one</yt:videoId><title>First song</title></entry></feed>';
+      final client = YouTubeClient(client: MockClient((request) async =>
+          http.Response(request.url.path == '/playlist' ? web : feed, 200)));
+      final result = await client.fetchPlaylistData(
+        const YouTubePlaylistRequest(playlistId: 'PLtest'),
+      );
+      expect(result.title, 'Jazz & Soul');
+      expect(result.tracks.map((track) => track.videoId), ['one', 'two']);
+      expect(result.isComplete, isTrue);
+    });
+
     test('fetchPlaylistData falls back to Atom XML feed when web page lacks ytInitialData', () async {
       const atomXml = '''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
