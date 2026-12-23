@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../songs.dart';
 
@@ -23,6 +24,7 @@ class _SongDetailScreenState extends ConsumerState<SongDetailScreen> {
   void initState() {
     super.initState();
     _lyricsController = TextEditingController(text: widget.song.lyrics);
+    _setWakelock(enabled: true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         final currentBilingual = ref.read(bilingualLyricsNotifierProvider);
@@ -35,8 +37,17 @@ class _SongDetailScreenState extends ConsumerState<SongDetailScreen> {
 
   @override
   void dispose() {
+    _setWakelock(enabled: false);
     _lyricsController.dispose();
     super.dispose();
+  }
+
+  Future<void> _setWakelock({required bool enabled}) async {
+    try {
+      await WakelockPlus.toggle(enable: enabled);
+    } catch (_) {
+      // Ignored on unsupported platforms or in widget tests without channel mocks.
+    }
   }
 
   Future<void> _saveLyrics() async {
